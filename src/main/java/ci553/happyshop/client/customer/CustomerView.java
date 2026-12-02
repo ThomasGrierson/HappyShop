@@ -233,7 +233,7 @@ public class CustomerView  {
             Label laName = new Label(product.getProductDescription());
             Label laPrice = new Label(getPriceLabel(product));
 
-            Spinner<Integer> spQuantity =new Spinner<Integer>(0,product.getStockQuantity(),product.getOrderedQuantity());
+            Spinner<Integer> spQuantity =new Spinner<Integer>(0,Math.max(product.getStockQuantity(),product.getOrderedQuantity()),product.getOrderedQuantity());
             spQuantity.valueProperty().addListener(new ChangeListener<Integer>() {
                 @Override
                 public void changed(ObservableValue<? extends Integer> observable, Integer oldValue, Integer newValue) {
